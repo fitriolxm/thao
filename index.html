@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Một điều bất ngờ</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#fff1f7,#eef7ff);
+    font-family:"Segoe UI",sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    cursor:pointer;
+    transition:background 1s;
+}
+
+/* ban đêm */
+body.night{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+}
+body.night .card{
+    background:#111827;
+    color:#e5e7eb;
+}
+body.night .text,
+body.night h1,
+body.night .hint{color:#d1d5db;}
+
+/* thẻ chính */
+.card{
+    background:white;
+    padding:40px;
+    width:420px;
+    max-width:90%;
+    border-radius:26px;
+    text-align:center;
+    box-shadow:0 25px 60px rgba(0,0,0,.18);
+    z-index:3;
+    transition:background 1s,color 1s;
+}
+
+/* nội dung */
+h1{font-size:22px;margin-bottom:12px;}
+.text{font-size:16px;line-height:1.7;min-height:100px;}
+.hint{margin-top:18px;font-size:13px;color:#999;}
+.name{color:#ff6f91;font-weight:600;}
+
+.rabbit{
+    font-size:40px;
+    margin:10px 0;
+    animation:bounce 1.5s infinite;
+}
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+}
+
+/* thỏ chạy */
+.runner{
+    position:absolute;
+    font-size:32px;
+    top:10%;
+    left:-50px;
+    animation:run 12s linear infinite;
+    z-index:2;
+}
+@keyframes run{
+    0%{left:-50px;}
+    50%{left:100vw;}
+    100%{left:-50px;}
+}
+
+/* hoa + pháo */
+.petal{
+    position:absolute;
+    font-size:20px;
+    animation:fall 4s linear forwards;
+}
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+
+.explode{
+    position:absolute;
+    font-size:22px;
+    animation:boom 2.5s ease-out forwards;
+}
+@keyframes boom{
+    0%{transform:scale(0);opacity:1;}
+    100%{transform:scale(1.5) translateY(-80px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="runner">🐇</div>
+
+<div class="card">
+    <h1>Một điều nho nhỏ</h1>
+    <div class="rabbit">✨</div>
+    <div class="text" id="text">
+        Chạm vào màn hình thử xem 🌷
+    </div>
+    <div class="hint">(mỗi lần chạm là một điều mới)</div>
+</div>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let step = 0;
+const text = document.getElementById("text");
+const rabbit = document.querySelector(".rabbit");
+const music = document.getElementById("music");
+music.volume = 0.5;
+
+function petals(){
+    for(let i=0;i<20;i++){
+        const p=document.createElement("div");
+        p.className="petal";
+        p.innerText="🌸";
+        p.style.left=Math.random()*100+"vw";
+        p.style.top="-20px";
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),5000);
+    }
+}
+
+function explosion(){
+    const icons=["💗","⭐","🐰","🎉","✨"];
+    for(let i=0;i<30;i++){
+        const e=document.createElement("div");
+        e.className="explode";
+        e.innerText=icons[Math.floor(Math.random()*icons.length)];
+        e.style.left=Math.random()*100+"vw";
+        e.style.top=Math.random()*80+"vh";
+        document.body.appendChild(e);
+        setTimeout(()=>e.remove(),3000);
+    }
+}
+
+document.body.addEventListener("click",()=>{
+    step++;
+
+    if(step===1){
+        text.innerHTML=
+        "Có những người chỉ cần xuất hiện thôi,<br>không khí xung quanh đã vui hơn một chút.";
+    }
+    else if(step===2){
+        rabbit.innerHTML="🐰";
+        text.innerHTML=
+        "Người đó thường được gọi bằng một cái tên rất đáng yêu:<br><span class='name'>Thỏ</span>.";
+    }
+    else if(step===3){
+        petals();
+        text.innerHTML=
+        "Thỏ mang theo năng lượng tích cực,<br>giống như một trận game thắng sát nút 🎮";
+    }
+    else if(step===4){
+        document.body.classList.add("night");
+        music.play().catch(()=>{});
+        text.innerHTML=
+        "Khi trời tối lại 🌙<br>mọi thứ vẫn sáng lên theo cách riêng.";
+    }
+    else{
+        explosion();
+        text.innerHTML=
+        "Some people make the world brighter ✨<br>Just by being themselves.<br><br>And this page? Just a small surprise 😊";
+    }
+});
+</script>
+
+</body>
+</html>
